@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d5c4d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d5c4d'/%3E%3Cstop offset='1' stop-color='%2315806b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12L16 19v13c0 10.5 6.8 19.8 16 22.5 9.2-2.7 16-12 16-22.5V19L32 12z' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25 32.5l4.8 4.8 9.7-10.3' fill='none' stroke='%23fbbf24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>事故有據｜CrashGuard TW</title>
+</head>
+<body data-theme="aurora">
+  <header class="topbar">
+    <div class="topbar-meta">
+      <div class="brand-badge">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <defs>
+            <linearGradient id="cgLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--primary)"/>
+              <stop offset="1" stop-color="var(--primary-2)"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#cgLogoGrad)"/>
+          <path d="M32 12L16 19v13c0 10.5 6.8 19.8 16 22.5 9.2-2.7 16-12 16-22.5V19L32 12z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24.5 32.5l5 5 10-10.5" fill="none" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">事故有據 <small>CRASHGUARD TW</small></div>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <div class="theme-switcher" aria-label="切換雙色漸層主題">
+          <button type="button" class="theme-dot active" data-set-theme="aurora" title="深海極光（青藍漸層）"></button>
+          <button type="button" class="theme-dot" data-set-theme="champagne" title="黑曜香檳（墨金漸層）"></button>
+          <button type="button" class="theme-dot" data-set-theme="twilight" title="暮光紫金（紫紅漸層）"></button>
+          <button type="button" class="theme-dot" data-set-theme="titanium" title="極簡鈦銀（灰銀漸層）"></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-split">
+      <div>
+        <h1>車禍當下，先把重要的事做對。</h1>
+        <p>現場免登入自保蒐證 ・ 11 家台灣產險報案快查 ・ 強制險／折舊／和解談判與 PDF 匯出</p>
+      </div>
+      <svg class="hero-3d" viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="roadG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+          <linearGradient id="carTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="carSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0369a1"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="coneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+          <linearGradient id="shield3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--primary-2)"/><stop offset="1" stop-color="var(--primary)"/></linearGradient>
+        </defs>
+        <!-- Isometric 3D Road Base -->
+        <polygon points="70,124 12,92 70,60 128,92" fill="url(#roadG)" opacity="0.55"/>
+        <polygon points="70,124 12,92 12,98 70,130" fill="#64748b" opacity="0.45"/>
+        <polygon points="70,124 128,92 128,98 70,130" fill="#475569" opacity="0.45"/>
+        <!-- 3D Isometric Car -->
+        <polygon points="44,82 78,63 102,76 68,95" fill="url(#carTop)"/>
+        <polygon points="44,82 68,95 68,106 44,93" fill="url(#carSide)"/>
+        <polygon points="68,95 102,76 102,87 68,106" fill="#075985"/>
+        <polygon points="56,74 77,62 91,70 70,82" fill="#e0f2fe"/>
+        <!-- 3D Warning Triangle Cone -->
+        <polygon points="34,102 44,82 54,102" fill="url(#coneG)"/>
+        <polygon points="44,82 54,102 49,105" fill="#c2410c"/>
+        <polygon points="39,95 49,95 47,91 41,91" fill="#fff"/>
+        <!-- Floating 3D Glass Shield -->
+        <path d="M98,18 L74,28 V46 C74,60 84,72 98,76 C112,72 122,60 122,46 V28 Z" fill="url(#shield3d)" opacity="0.92"/>
+        <path d="M98,18 L74,28 V46 C74,60 84,72 98,76 Z" fill="rgba(255,255,255,0.16)"/>
+        <path d="M89,47 L95,53 L108,40" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="save-bar noprint">
+      <span id="saveStatus" class="save-status">本機自動存檔啟用中</span>
+      <div class="btn-row" style="margin:0;">
+        <button type="button" id="exportCase" class="secondary sm">匯出案件存檔 (.json)</button>
+        <label class="btn secondary sm" style="margin:0;cursor:pointer;">匯入存檔<input id="importCase" type="file" accept="application/json" hidden></label>
+        <button type="button" id="resetCase" class="secondary sm">重設</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabbar-wrap">
+    <nav class="tabbar" aria-label="功能分頁">
+      <button type="button" class="tab-btn active" data-tab="tab-scene">1. 現場急救</button>
+      <button type="button" class="tab-btn" data-tab="tab-insurer">2. 保險快查</button>
+      <button type="button" class="tab-btn" data-tab="tab-calc">3. 理賠試算</button>
+      <button type="button" class="tab-btn" data-tab="tab-negotiate">4. 談判工具</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- TAB 1: 現場急救 -->
+    <section id="tab-scene" class="tab-panel active">
+      <div class="card">
+        <h2>依《道路交通事故處理辦法》第 3 條現場分流</h2>
+        <div class="btn-row">
+          <button type="button" id="triageProperty" class="active-choice">無人受傷且車輛可行駛（先拍再移）</button>
+          <button type="button" id="triageInjured" class="secondary">有人受傷／傷亡（切勿移車）</button>
+        </div>
+        <div id="triageBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>6 角度現場拍照留證 <span class="pill" id="photoCount">已完成 0 / 6</span></h2>
+        <p class="sub">照片將壓縮存於本機，並<strong>自動連動至「4. 談判工具」A4 PDF 報告書附錄與案件存檔</strong>（不上傳外部伺服器，保護隱私）。</p>
+        <div class="grid" id="photos"></div>
+      </div>
+
+      <div class="card">
+        <h2>事故資料與申請時程提醒 <button type="button" id="nowBtn" class="secondary sm">帶入現在日期時間</button></h2>
+        <div class="grid">
+          <div class="picker-wrap">
+            <label>事故日期</label>
+            <input id="date" type="hidden">
+            <button type="button" id="dateBtn" class="glass-trigger date-icon">請選擇事故日期</button>
+            <div id="datePop" class="glass-popover" hidden></div>
+          </div>
+          <div class="picker-wrap">
+            <label>事故時間</label>
+            <input id="time" type="hidden">
+            <button type="button" id="timeBtn" class="glass-trigger time-icon">請選擇事故時間</button>
+            <div id="timePop" class="glass-popover" hidden></div>
+          </div>
+          <label>對方姓名／電話／車牌<input id="other" placeholder="例：王小明 0912-xxx-xxx ABC-1234"></label>
+          <label>警方登記聯單編號<input id="reportNo" placeholder="選填"></label>
+        </div>
+        <div id="applyDates" hidden></div>
+        <label style="margin-top:10px;">現場經過與備註<textarea id="summary" rows="3" placeholder="時間、地點、行向、碰撞點、目擊者、警方處理情形"></textarea></label>
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" id="copy">複製事故摘要</button>
+          <button type="button" class="secondary" data-go="tab-insurer">下一步：查產險報案與文件 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 保險快查 -->
+    <section id="tab-insurer" class="tab-panel">
+      <div class="card">
+        <h2>台灣 11 家產險報案與理賠快查</h2>
+        <p class="sub">點選你的或對方投保的產險公司，立刻查看 24 小時 0800 報案專線、理賠入口與應備文件。</p>
+        <input id="insurerSearch" type="search" placeholder="搜尋產險公司（如：富邦、國泰、新安、和泰、南山...）">
+        <div id="insurerChips" class="insurer-chips"></div>
+        <div id="insurerDetail"></div>
+      </div>
+
+      <div class="card">
+        <h2>依險種檢核應備文件 <span class="pill" id="docProgress">0 / 0</span></h2>
+        <div class="btn-row">
+          <button type="button" class="cov-btn active-choice" data-cov="compulsory">強制險（體傷醫療）</button>
+          <button type="button" class="cov-btn secondary" data-cov="thirdParty">第三人責任險</button>
+          <button type="button" class="cov-btn secondary" data-cov="hull">車體險（自車修復）</button>
+        </div>
+        <div class="progress-wrap"><div id="docBar" class="progress-bar"></div></div>
+        <div id="documents" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 理賠試算 -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="card">
+        <h2>台灣法規理賠談判計算機 <button type="button" id="sample" class="secondary sm">一鍵載入範例試算</button></h2>
+        <p class="sub">分開計算「強制險醫療（20 萬內實支實付）」與「民事／第三人責任險（零件折舊、工資不折舊、工作損失、過失相抵）」。</p>
+
+        <h3>Step 1｜常見肇責情境參考（可手動微調）</h3>
+        <div class="grid">
+          <div class="picker-wrap">
+            <label>選擇事故情境</label>
+            <input id="faultPreset" type="hidden" value="custom">
+            <button type="button" id="faultPresetBtn" class="glass-trigger">自訂對方肇責比例</button>
+            <div id="faultPresetPop" class="glass-popover" hidden></div>
+          </div>
+          <label>對方肇責假設 %（自行輸入）<input id="fault" type="number" value="70" min="0" max="100"></label>
+        </div>
+        <p id="faultPresetDesc" class="legal"></p>
+
+        <h3>Step 2｜強制汽車責任險・醫療給付項目</h3>
+        <div class="grid">
+          <label>病房費差額總額（上限 $1,500/日）<input id="room" type="number" value="0" min="0"></label>
+          <label>住院天數<input id="days" type="number" value="0" min="0"></label>
+          <label>住院膳食總額（上限 $180/日）<input id="food" type="number" value="0" min="0"></label>
+          <label>看護費總額（上限 $1,200/日、30日）<input id="care" type="number" value="0" min="0"></label>
+          <label>看護天數<input id="careDays" type="number" value="0" min="0"></label>
+          <label>門診／轉診交通費（上限 $20,000）<input id="transport" type="number" value="0" min="0"></label>
+          <label>醫療材料與輔具（上限 $20,000）<input id="aids" type="number" value="0" min="0"></label>
+          <label>健保部分負擔／自付額<input id="copay" type="number" value="0" min="0"></label>
+        </div>
+
+        <h3>Step 3｜車損零件折舊（工資／烤漆不折舊）</h3>
+        <div class="grid">
+          <div class="picker-wrap">
+            <label>車種</label>
+            <input id="kind" type="hidden" value="car">
+            <button type="button" id="kindBtn" class="glass-trigger">自用小客車（5年／年率0.369）</button>
+            <div id="kindPop" class="glass-popover" hidden></div>
+          </div>
+          <label>出廠至事故月數<input id="months" type="number" value="0" min="0"></label>
+          <label>更換零件材料費（會折舊，最低10%）<input id="parts" type="number" value="0" min="0"></label>
+          <label>拆裝工資／烤漆／鈑金（100%不折舊）<input id="labor" type="number" value="0" min="0"></label>
+        </div>
+
+        <h3>Step 4｜工作損失與精神慰撫金</h3>
+        <div class="grid">
+          <label>月薪（元，需薪資證明）<input id="salary" type="number" value="0" min="0"></label>
+          <label>醫囑休養請假天數<input id="leaveDays" type="number" value="0" min="0"></label>
+          <label>精神慰撫金估算（依傷勢與財力）<input id="moral" type="number" value="0" min="0"></label>
+        </div>
+
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" id="run">計算完整理賠明細</button>
+          <button type="button" class="secondary" data-go="tab-negotiate">前往談判工具與 PDF →</button>
+        </div>
+        <div id="result"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 談判工具 -->
+    <section id="tab-negotiate" class="tab-panel">
+      <div class="card">
+        <h2>理賠談判工具包</h2>
+        <p class="sub">解鎖後取得「依你輸入項目客製的砍價反駁話術」、「和解書 7 大紅線檢查」及「含現場照片附錄之正式 A4 PDF 檔案下載（可直接傳給對方或保險理賠員）」。</p>
+        <div id="paywallBox">
+          <div class="plan-grid">
+            <div class="plan-card">
+              <strong>單次事故談判包</strong>
+              <div class="plan-price">NT$199 <small style="font-size:.85rem;font-weight:400;">/ 單次買斷</small></div>
+              <p class="sub">適合只處理這次事故：解鎖談判明細 PDF（含照片附錄）、客製反駁話術與和解書 7 大紅線檢查。</p>
+            </div>
+            <div class="plan-card featured">
+              <span class="pill" style="background:var(--accent);color:#fff;border:0;">推薦｜全年保留</span>
+              <strong style="display:block;margin-top:6px;">全年車主守護</strong>
+              <div class="plan-price">NT$399 <small style="font-size:.85rem;font-weight:400;">/ 年</small></div>
+              <p class="sub">無限次事故估算、案件存檔管理、談判明細匯出與和解書檢查。</p>
+            </div>
+          </div>
+          <button type="button" id="unlock">模擬完成付款解鎖談判工具包</button>
+        </div>
+
+        <div id="toolkit" hidden>
+          <h3>1. 依法反駁保險公司砍價話術</h3>
+          <div id="counterList" class="insight-grid"></div>
+          <h3>2. 和解書 7 大紅線檢查清單</h3>
+          <div id="redlines" class="grid"></div>
+          <h3>3. A4 類報案三聯單格式｜理賠協商明細表（未填欄位保留空白，已填自動帶入）</h3>
+          <div id="printout" class="pdf-sheet"></div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" id="downloadPdf">直接生成並下載 A4 PDF 檔案（可傳給對方）</button>
+            <button type="button" id="print" class="secondary">改用系統列印</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="legal" id="disclaimer"></p>
+  </main>
+
+  <footer class="emergency-bar">
+    <a href="tel:119">119 緊急救護</a>
+    <a href="tel:110" class="police">110 報警存證</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
