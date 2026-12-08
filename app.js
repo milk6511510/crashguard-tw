@@ -1,5 +1,7 @@
 ï»¿import { LIMITS, compulsoryMedical, depreciation, workLoss, claim } from './calculator.js';
 import { insurers, docsByCoverage, faultPresets, triageGuides, legalNotes } from './law-data.js';
+import { initPickers } from './pickers.js';
+import { renderPrintout, exportPrintoutPdf } from './printout.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => `NT$${Math.round(n).toLocaleString('zh-TW')}`;
@@ -205,107 +207,11 @@ $('resetCase').onclick = () => {
   location.reload();
 };
 
-function closeAllPopovers(exceptId = '') {
-  document.querySelectorAll('.glass-popover').forEach((p) => {
-    if (p.id !== exceptId) p.hidden = true;
-  });
-}
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.picker-wrap')) closeAllPopovers();
+const { syncDateBtn, syncTimeBtn, initGlassSelect } = initPickers({
+  $,
+  onDateChange: () => updateDateReminders(),
+  onCaseSave: () => saveCase(),
 });
-
-// Custom Liquid Glass Calendar Date Picker
-let calYear = new Date().getFullYear();
-let calMonth = new Date().getMonth();
-function syncDateBtn() {
-  $('dateBtn').textContent = $('date').value ? $('date').value.replace(/-/g, ' / ') : 'è«‹é¸æ“‡äº‹æ•…æ—¥æœŸ';
-}
-function renderCalendar() {
-  const firstDay = new Date(calYear, calMonth, 1).getDay();
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const pad = (n) => String(n).padStart(2, '0');
-  let cells = '';
-  for (let i = 0; i < firstDay; i++) cells += '<span></span>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const val = `${calYear}-${pad(calMonth + 1)}-${pad(d)}`;
-    const cls = ['cal-day', val === todayStr ? 'today' : '', val === $('date').value ? 'selected' : ''].filter(Boolean).join(' ');
-    cells += `<button type="button" class="${cls}" data-pick-date="${val}">${d}</button>`;
-  }
-  $('datePop').innerHTML = `
-    <div class="cal-head">
-      <button type="button" class="secondary cal-nav" id="calPrev">â€¹</button>
-      <span>${calYear} å¹´ ${calMonth + 1} æœˆ</span>
-      <button type="button" class="secondary cal-nav" id="calNext">â€º</button>
-    </div>
-    <div class="cal-weekdays"><span>æ—¥</span><span>ä¸€</span><span>äºŒ</span><span>ä¸‰</span><span>å››</span><span>äº”</span><span>å…­</span></div>
-    <div class="cal-days">${cells}</div>
-    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-      <button type="button" class="secondary sm" id="calToday">ä»Šå¤©</button>
-    </div>`;
-  $('calPrev').onclick = (e) => { e.stopPropagation(); if (--calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
-  $('calNext').onclick = (e) => { e.stopPropagation(); if (++calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
-  $('calToday').onclick = () => {
-    const n = new Date();
-    $('date').value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
-    syncDateBtn(); $('datePop').hidden = true; updateDateReminders(); saveCase();
-  };
-  $('datePop').querySelectorAll('[data-pick-date]').forEach((b) => {
-    b.onclick = () => {
-      $('date').value = b.dataset.pickDate;
-      syncDateBtn(); $('datePop').hidden = true; updateDateReminders(); saveCase();
-    };
-  });
-}
-$('dateBtn').onclick = (e) => {
-  e.stopPropagation();
-  const willOpen = $('datePop').hidden;
-  closeAllPopovers('datePop');
-  if (willOpen) { renderCalendar(); $('datePop').hidden = false; } else $('datePop').hidden = true;
-};
-
-// Custom Liquid Glass Time Picker
-let selHour = '12', selMin = '00';
-function syncTimeBtn() {
-  $('timeBtn').textContent = $('time').value || 'è«‹é¸æ“‡äº‹æ•…æ™‚é–“';
-}
-function renderTimePicker() {
-  if ($('time').value && $('time').value.includes(':')) [selHour, selMin] = $('time').value.split(':');
-  const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
-  const mins = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'));
-  $('timePop').innerHTML = `
-    <div class="time-cols">
-      <div><div class="time-col-title">æ™‚ (00-23)</div><div class="time-grid">${hours.map((h) => `<button type="button" class="time-pill ${h === selHour ? 'selected' : ''}" data-h="${h}">${h}</button>`).join('')}</div></div>
-      <div><div class="time-col-title">åˆ† (æ¯5åˆ†)</div><div class="time-grid">${mins.map((m) => `<button type="button" class="time-pill ${m === selMin ? 'selected' : ''}" data-m="${m}">${m}</button>`).join('')}</div></div>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
-      <button type="button" class="secondary sm" id="timeNow">ç¾åœ¨æ™‚é–“</button>
-      <button type="button" class="sm" id="timeDone">ç¢ºå®š</button>
-    </div>`;
-  $('timePop').querySelectorAll('[data-h]').forEach((b) => {
-    b.onclick = (e) => { e.stopPropagation(); selHour = b.dataset.h; $('time').value = `${selHour}:${selMin}`; syncTimeBtn(); renderTimePicker(); updateDateReminders(); saveCase(); };
-  });
-  $('timePop').querySelectorAll('[data-m]').forEach((b) => {
-    b.onclick = (e) => { e.stopPropagation(); selMin = b.dataset.m; $('time').value = `${selHour}:${selMin}`; syncTimeBtn(); renderTimePicker(); updateDateReminders(); saveCase(); };
-  });
-  $('timeNow').onclick = () => {
-    const n = new Date();
-    selHour = String(n.getHours()).padStart(2, '0');
-    selMin = String(n.getMinutes()).padStart(2, '0');
-    $('time').value = `${selHour}:${selMin}`;
-    syncTimeBtn(); $('timePop').hidden = true; updateDateReminders(); saveCase();
-  };
-  $('timeDone').onclick = () => {
-    $('time').value = `${selHour}:${selMin}`;
-    syncTimeBtn(); $('timePop').hidden = true; updateDateReminders(); saveCase();
-  };
-}
-$('timeBtn').onclick = (e) => {
-  e.stopPropagation();
-  const willOpen = $('timePop').hidden;
-  closeAllPopovers('timePop');
-  if (willOpen) { renderTimePicker(); $('timePop').hidden = false; } else $('timePop').hidden = true;
-};
 
 // Accident dates & time reminder (Modern 3-Column Milestone Cards)
 function updateDateReminders() {
@@ -328,9 +234,9 @@ function updateDateReminders() {
   $('applyDates').innerHTML = `
     <div class="milestone-grid">
       <div class="milestone-card">
-        <span class="milestone-badge">æ»¿ 7 æ—¥èµ·</span>
+        <span class="milestone-badge">æ»¿ 7 æ—¥èµŒ</span>
         <div class="milestone-date">${d7.toLocaleDateString('zh-TW')}${timeNote}</div>
-        <div class="milestone-desc">å¯å‘è™•ç†è­¦æ–¹ç”³è«‹é“è·¯äº¤é€šäº‹æ•…ç¾å ´åœ–èˆ‡ç¾å ´ç…§ç‰‡ï¼ˆäº¦æé†’ç›¡å¿«å‚™ä»½å‘¨é‚Šç›£è¦–å™¨ï¼‰ã€‚</div>
+        <div class="milestone-desc">å¯å‘é™•ç†è­¦¦¥§”±ç”³è«‹é“è·¯äº¤é€šäº‹æ•…ç¾å ´åœ–èˆ‡ç¾å ´ç…§ç‰‡ï¼ˆäº¦æé†’ç›¡å¿«å‚™ä»½å‘¨é‚Šç›£è¦–å™¨ï¼‰ã€‚</div>
       </div>
       <div class="milestone-card">
         <span class="milestone-badge">æ»¿ 30 æ—¥èµ·</span>
@@ -446,29 +352,6 @@ document.querySelectorAll('.cov-btn').forEach((b) => (b.onclick = () => renderCo
 renderCoverageDocs('compulsory');
 
 // Custom Liquid Glass Select Dropdowns (Fault Preset & Vehicle Kind)
-function initGlassSelect(inputId, btnId, popId, options, onSelect) {
-  function sync() {
-    const cur = options.find((o) => o.value === $(inputId).value) || options[0];
-    $(btnId).textContent = cur.label;
-    $(popId).innerHTML = `<div class="glass-menu">${options.map((o) => `<button type="button" class="glass-option ${o.value === cur.value ? 'selected' : ''}" data-val="${o.value}"><span>${o.label}</span><span>${o.value === cur.value ? 'âœ“' : ''}</span></button>`).join('')}</div>`;
-    $(popId).querySelectorAll('[data-val]').forEach((b) => {
-      b.onclick = () => {
-        $(inputId).value = b.dataset.val;
-        $(popId).hidden = true;
-        sync();
-        if (onSelect) onSelect(b.dataset.val);
-      };
-    });
-  }
-  $(btnId).onclick = (e) => {
-    e.stopPropagation();
-    const willOpen = $(popId).hidden;
-    closeAllPopovers(popId);
-    if (willOpen) { sync(); $(popId).hidden = false; } else $(popId).hidden = true;
-  };
-  sync();
-  return sync;
-}
 
 const syncFaultSelect = initGlassSelect(
   'faultPreset',
@@ -537,7 +420,8 @@ function calculate() {
         <tr><td>çœ‹è­·è²»</td><td>${fmt(medical.items.care)}</td><td>æ¯æ—¥ä¸Šé™ $1,200ã€æœ€å¤š 30 æ—¥ï¼ˆå±…å®¶é ˆè¨ºæ–·æ›¸è¨»æ˜å¿…è¦ï¼‰</td></tr>
         <tr><td>æ¥é€äº¤é€šï¼è¼”å…·ï¼å¥ä¿è‡ªä»˜</td><td>${fmt(medical.items.transport)} / ${fmt(medical.items.aids)} / ${fmt(medical.items.copay)}</td><td>æ¥é€èˆ‡å¿…è¦è¼”å…·å„ä¸Šé™ $20,000</td></tr>
         <tr><td>${vehicleName}é›¶ä»¶æŠ˜èˆŠï¼ˆ${car.ageMonths} å€‹æœˆï¼‰</td><td>${fmt(car.partsValue)}ï¼ˆæŠ˜èˆŠ ${fmt(partsDep)}ï¼‰</td><td>è€ç”¨ ${car.maxYears} å¹´ã€å¹´ç‡ ${car.rate}ã€æ®˜å€¼æœ€ä½ 10%</td></tr>
-        <tr><td>æ‹†è£å·¥è³‡ï¼çƒ¤æ¼†ï¼éˆ‘é‡‘</td><td>${fmt(wage)} / ${fmt(moralAmt)}</td><td>è–ªè³‡æå¤±é ˆé™„è–ªè³‡è­‰æ˜åŠé†«å›‘ä¼‘é¤Šå¤©æ•¸</td></tr>
+        <tr><td>æ‹†è£å·¥è³‡ï¼çƒ¤æ¼†ï¼éˆ‘é‡‘</td><td>${fmt(car.laborUndepreciated)}</td><td>ã€Šæ°‘æ³•ã€‹ç¬¬196æ¢å¯¦å‹™ï¼šå‹å‹™æ”¯å‡º 100% ä¸æŠ˜èˆŠ</td></tr>
+        <tr><td>å·¥ä½œæå¤±ï¼ç²¾ç¥æ…°æ’«é‡‘</td><td>${fmt(wage)} / ${fmt(moralAmt)}</td><td>è–ªè³‡æå¤±é ˆé™„è–ªè³‡è­‰æ˜åŠé†«å›‘ä¼‘é¤Šå¤©æ•¸</td></tr>
       </tbody>
     </table>
     <p class="legal">${civil.note}</p>
@@ -553,45 +437,70 @@ function calculate() {
     `<div class="insight-card"><strong>å’Œè§£é‡‘åˆ‡å‹¿å«å¼·åˆ¶éšª</strong>èˆ‡å°æ–¹ä¿éšªå…¬å¸è«‡å¦¥æ°‘äº‹è³ å„Ÿï¼ˆåŸºæº– ${fmt(civil.net)}ï¼‰æ™‚ï¼Œå‹™å¿…è¼‰æ˜ã€Œä¸å«å¼·åˆ¶æ±½è»Šè²¬ä»»ä¿éšªçµ¦ä»˜ã€ï¼Œé¿å…å–ªå¤±å¦å‘å¼·åˆ¶éšªè«‹é ˜ ${fmt(medical.total)} çš„æ¬Šåˆ©ã€‚</div>`,
   ].join('');
 
-  const uploadedPhotos = getPhotos().filter((p) => p.data);
-  const photoAppendix = uploadedPhotos.length
-    ? `<div class="form-sec-title">é™„éŒ„ï¼šç¾å ´è’è­‰ç…§ç‰‡ï¼ˆ${uploadedPhotos.length} å¼µï¼‰</div><div class="print-photos">${uploadedPhotos.map((p) => `<div class="print-photo-item"><img src="${p.data}" alt="${p.label}"><div>${p.label}</div></div>`).join('')}</div>`
-    : `<div class="form-sec-title">é™„éŒ„ï¼šç¾å ´è’è­‰ç…§ç‰‡</div><div style="border:1px solid #94a3b8;padding:12px;color:#64748b;font-size:.8rem;">ï¼ˆå°šæœªæ–¼ã€Œ1. ç¾å ´æ€¥æ•‘ã€ä¸Šå‚³ç…§ç‰‡ï¼›ä¸Šå‚³å¾Œå°‡è‡ªå‹•é™„éŒ„æ–¼æ­¤æ¬„ä½ï¼‰</div>`;
+  renderPrintout({
+    $,
+    fmt,
+    ins,
+    medical,
+    car,
+    vehicleName,
+    wage,
+    moralAmt,
+    civil,
+    uploadedPhotos: getPhotos().filter((p) => p.data),
+    red,
+    legalNotes,
+  });
+}
 
-  const blank = (v, placeholder = 'ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿') => (v && String(v).trim() ? String(v).trim() : `<span class="blank-line">${placeholder}</span>`);
-  const hasCalc = medical.raw > 0 || car.partsOriginal > 0 || car.laborUndepreciated > 0 || wage > 0 || moralAmt > 0;
-  const valOrBlank = (n) => (hasCalc || n > 0 ? fmt(n) : '<span class="blank-line">NT$ ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿</span>');
-  const redChecks = [...document.querySelectorAll('#redlines input[type="checkbox"]')];
-  const redHtml = red.map((txt, idx) => `${redChecks[idx]?.checked ? 'â˜‘' : 'â˜'} ${txt}`).join('<br>');
+$('run').onclick = () => { calculate(); saveCase(); };
+$('sample').onclick = () => {
+  $('faultPreset').value = 'turnVsStraight';
+  $('fault').value = 70;
+  $('faultPresetDesc').textContent = faultPresets[2].desc;
+  Object.entries({
+    room: 4500, days: 3, food: 540, care: 6000, careDays: 5,
+    transport: 1800, aids: 3500, copay: 8500,
+    kind: 'car', months: 36, parts: 90000, labor: 28000,
+    salary: 45000, leaveDays: 10, moral: 30000,
+  }).forEach(([k, v]) => ($(k).value = v));
+  syncFaultSelect();
+  syncKindSelect();
+  calculate();
+  saveCase();
+};
 
-  $('printout').innerHTML = `
-    <div class="form-sheet">
-      <div class="pdf-header" style="border-bottom:2px solid #0f4c5c;padding-bottom:10px;margin-bottom:10px;">
-        <div class="pdf-header-left">
-          <svg viewBox="0 0 64 64" width="34" height="34"><rect width="64" height="64" rx="16" fill="#0f4c5c"/><path d="M32 12L16 19v13c0 10.5 6.8 19.8 16 22.5 9.2-2.7 16-12 16-22.5V19L32 12z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M24.5 32.5l5 5 10-10.5" fill="none" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div>
-            <div class="pdf-title" style="color:#0f4c5c;">äº‹æ•…æœ‰æ“š CrashGuard TWï½œäº¤é€šäº‹æ•…ç†è³ å”å•†æ˜ç´°è¡¨</div>
-            <div class="pdf-sub">é¡å ±æ¡ˆä¸‰è¯å–®æ ¼å¼ï¼ˆæœ‰å¡«å¯«è‡ªå‹•å¸¶å…¥ï¼Œæœªå¡«å¯«ä¿ç•™ç©ºç™½æ‰‹å¯«ï¼è£œç™»ï¼‰</div>
-          </div>
-        </div>
-        <div class="pdf-sub">è£½è¡¨æ—¥æœŸï¼š${new Date().toLocaleDateString('zh-TW')}</div>
-      </div>
+// Tab 4: Redlines & Paywall
+const red = [
+  'è³ å„Ÿé …ç›®èˆ‡é‡‘é¡æ˜¯å¦é€é …å¯«æ˜ï¼ˆå«è»Šæã€é†«ç™‚ã€å·¥ä½œæå¤±ï¼‰',
+  'å’Œè§£æ›¸æ˜¯å¦æ˜ç¢ºè¨»æ˜ã€Œä¸å«å¼·åˆ¶æ±½è»Šè²¬ä»»ä¿éšªçµ¦ä»˜ã€',
+  'æœªç¢ºå®šå‚·å‹¢æˆ–å¾ŒçºŒæ²»ç™‚ï¼ˆå¦‚æ‹”é‹¼é‡˜ï¼‰æ˜¯å¦ä¿ç•™æ±‚å„Ÿæ¬Š',
+  'æ˜¯å¦æ‹‹æ£„åˆ‘äº‹å‘Šè¨´æ¬Šï¼ˆéå¤±å‚·å®³ 6 å€‹æœˆå‘Šè¨´æœŸï¼‰åŠå…¶ç¯„åœ',
+  'ä»˜æ¬¾æ—¥æœŸã€åŒ¯æ¬¾å¸³è™Ÿèˆ‡æ”¶æ¬¾äººæ˜¯å¦æ˜ç¢ºç´„å®š',
+  'é€¾æœŸæœªä»˜æ¬¾ä¹‹é•ç´„è²¬ä»»æˆ–åŠ é€Ÿæ¢æ¬¾æ˜¯å¦è¼‰æ˜',
+  'ç°½ç½²äººæ˜¯å¦ç‚ºè»Šä¸»ï¼æ³•å®šä»£ç†äººä¸¦é™„ä¸Šèº«åˆ†è­‰ä»¶æ ¸å°',
+];
+$('redlines').innerHTML = red.map((x) => `<label class="check-item"><input type="checkbox"><span>${x}</span></label>`).join('');
+$('redlines').querySelectorAll('input').forEach((chk) => (chk.onchange = calculate));
+$('disclaimer').textContent = legalNotes.disclaimer;
 
-      <div class="form-sec-title">ç¬¬ä¸€è¯ï¼šäº‹æ•…åŸºæœ¬è³‡æ–™èˆ‡è­¦æ–¹ï¼ç”¢éšªå‚™æ¡ˆç´€éŒ„</div>
-      <table class="form-grid-table">
-        <tr><th>äº‹æ•…æ—¥æœŸ</th><td>${blank($('date').value)}</td><th>äº‹æ•…æ™‚é–“</th><td>${blank($('time').value)}</td></tr>
-        <tr><th>ç™»è¨˜è¯å–®ç·¨è™Ÿ</th><td>${blank($('reportNo').value)}</td><th>ç”¢éšªå…¬å¸ï¼å°ˆç·š</th><td>${ins.name}ï¼ˆ${ins.hotline}ï¼‰</td></tr>
-        <tr><th>å°æ–¹ç•¶äº‹äººï¼è»Šè™Ÿ</th><td colspan="3">${blank($('other').value, 'å§“åï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ã€€é›»è©±ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ã€€è»Šè™Ÿï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿')}</td></tr>
-        <tr><th>ç¾å ´ç¶“éæ‘˜è¦</th><td colspan="3" style="min-height:42px;">${blank($('summary').value, 'äº‹æ•…åœ°é»ã€è¡Œå‘ã€ç¢°æ’é»ã€ç›®æ“Šè€…åŠè­¦æ–¹è™•ç†æƒ…å½¢ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿ï¼¿')}</td></tr>
-      </table>
+$('unlock').onclick = () => {
+  $('toolkit').hidden = false;
+  $('paywallBox').hidden = true;
+  localStorage.setItem('cg_unlocked', '1');
+  calculate();
+};
+$('print').onclick = () => window.print();
+$('downloadPdf').onclick = () => exportPrintoutPdf({ $, calculate });
+if (localStorage.getItem('cg_unlocked') === '1') {
+  $('toolkit').hidden = false;
+  $('paywallBox').hidden = true;
+}
 
-      <div class="form-sec-title">ç¬¬äºŒè¯ï¼šè‚‡è²¬å‡è¨­èˆ‡ç†è³ é …ç›®æ˜ç´°ï¼ˆå¼·åˆ¶éšª vs ç¬¬ä¸‰äººï¼æ°‘äº‹ï¼‰</div>
-      <table class="form-grid-table">
-        <tr><th>å°æ–¹è‚‡è²¬å‡è¨­</th><td>${$('fault').value ? `${$('fault').value}%ï¼ˆè‡ªè¡Œè¼¸å…¥åƒè€ƒï¼‰` : '<span class="blank-line">ï¼¿ï¼¿ï¼¿%</span>'}</td><th>è»Šç¨®ï¼è»Šé½¡</th><td>${vehicleName} ï¼ ${$('months').value > 0 ? `${$('months').value} å€‹æœˆ` : '<span class="blank-line">ï¼¿ï¼¿ å€‹æœˆ</span>'}</td></tr>
-        <tr><th>å¼·åˆ¶éšªé†«ç™‚æ˜ç´°</th><td colspan="3">ç—…æˆ¿å·®é¡ ${valOrBlank(medical.items.room)} ï½œ è†³é£Ÿ ${valOrBlank(medical.items.food)} ï½œ çœ‹è­· ${valOrBlank(medical.items.care)} ï½œ äº¤é€š ${valOrBlank(medical.items.transport)} ï½œ è¼”å…· ${valOrBlank(medical.items.aids)} ï½œ å¥ä¿è‡ªä»˜ ${valOrBlank(medical.items.copay)}<br><strong>å¼·åˆ¶éšªå¯ç”³è«‹åˆè¨ˆï¼š${valOrBlank(medical.total)}</strong>ï¼ˆé†«ç™‚ä¸Šé™ NT$200,000ï¼›è¶…é¡è½‰æ°‘äº‹ï¼š${valOrBlank(medical.overCap)}ï¼‰</td></tr>
-        <tr><th>è»Šæä¿®å¾©æ˜ç´°</th><td colspan="3">é›¶ä»¶åŸåƒ¹ ${valOrBlank(car.partsOriginal)} â” æŠ˜èˆŠå¾Œç¾å€¼ ${valOrBlank(car.partsValue)} ï¼‹ ä¸æŠ˜èˆŠå·¥è³‡ï¼çƒ¤æ¼† ${valOrBlank(car.laborUndepreciated)} ï¼ <strong>è»Šæå°è¨ˆ ${valOrBlank(car.amount)}</strong></td></tr>
-        <tr><th>å·¥ä½œèˆ‡æ…°æ’«é‡‘</th><td colspan="3">å·¥ä½œæå¤± ${valOrBlank(wage)}ï¼ˆæœˆè–ª ${blank($('salary').value)} Ã— è«‹å‡ ${blank($('leaveDays').value, 'ï¼¿')} å¤©ï¼‰ ï¼‹ ç²¾ç¥æ…°æ’«é‡‘ ${valOrBlank,¡µ½É…±µĞ¥ôğ½Ñøğ½ÑÈø(€€€€€€€€ñÑÈøñÑ ûšÂG’ê/¦;–’Çnãš*×–B#¢¢ ğ½Ñ øñÑ½±ÍÁ…¸ôˆÌˆøñÍÑÉ½¹œû–~ëšê[’òÃº_¾òh‘íÙ…±=É	±…¹¬¡¥Ù¥°¹¹•Ğ¥ôğ½ÍÑÉ½¹œû¾ò#¢®–"“–>¢–6¦ZO¾òh‘í¡…Í…±Œ€ü€‘í™µĞ¡¥Ù¥°¹É…¹•1½Ü¥ôƒ¾öx€‘í™µĞ¡¥Ù¥°¹É…¹•!¥ ¥õ€€è€œñÍÁ…¸±…ÍÌô‰‰±…¹¬µ±¥¹”ˆù9Pƒ¾òÿ¾òÿ¾òÿ¾òüƒ¾öx9Pƒ¾òÿ¾òÿ¾òÿ¾òüğ½ÍÁ…¸ø÷¾òo’â7–B¯–òß–"Û¦j«Ö›’îc¾ò$ğ½Ñøğ½ÑÈø(€€€€€€ğ½Ñ…‰±”ø((€€€€€€ñ‘¥Ø±…ÍÌô‰™½É´µÍ•ŒµÑ¥Ñ±”ˆû²³’â'¢¿¾òk–J3¢ÒŞkšª‹š‚ã¢"¦ngšZçŠë¢ª7š²ğ½‘¥Øø(€€€€€€ñÑ…‰±”±…ÍÌô‰™½É´µÉ¥µÑ…‰±”ˆø(€€€€€€€€ñÑÈøñÑ û–J3¢–&7–şš~”ğ½Ñ øñÑ½±ÍÁ…¸ôˆÌˆÍÑå±”ô‰™½¹ĞµÍ¥é”è¸ÜáÉ•´í±¥¹”µ¡•¥¡ĞèÄ¸ÔÔìˆø‘íÉ•‘!Ñµ±ôğ½Ñøğ½ÑÈø(€€€€€€ğ½Ñ…‰±”ø(€€€€€€ñ‘¥Ø±…ÍÌô‰Í¥¸µ‰½àˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰Í¥¸µ•±°ˆøñÍÑÉ½¹œûš"GšZçVÛ’ê/’êëŠë¢ª7Â÷®ƒ¾òhğ½ÍÑÉ½¹œøñ‰Èøñ‰ÈøñÍÁ…¸±…ÍÌô‰‰±…¹¬µ±¥¹”ˆûš^—šr¾òk–æÓšr#š^”ğ½ÍÁ…¸øğ½‘¥Øø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰Í¥¸µ•±°ˆøñÍÑÉ½¹œû–Â7šZç¾ò?’şw¦j«B¢Îƒª_–>Šë¢ª7¾òhğ½ÍÑÉ½¹œøñ‰Èøñ‰ÈøñÍÁ…¸±…ÍÌô‰‰±…¹¬µ±¥¹”ˆûš^—šr¾òk–æÓšr#š^”ğ½ÍÁ…¸øğ½‘¥Øø(€€€€€€ğ½‘¥Øø((€€€€€€‘íÁ¡½Ñ½ÁÁ•¹‘¥áô(€€€€€€ñÀ±…ÍÌô‰±•…°ˆÍÑå±”ô‰µ…É¥¸µÑ½ÀèÄÁÁàí™½¹ĞµÍ¥é”è¸ÜÉÉ•´ìˆø‘í±•…±9½Ñ•Ì¹ÍÑ…ÑÕÑ•ôñ‰Èø‘í±•…±9½Ñ•Ì¹‘¥Í±…¥µ•Éôğ½Àø(€€€€ğ½‘¥Øø(€€ì)ô(( ÉÕ¸œ¤¹½¹±¥¬€ô€ ¤€ôøì…±Õ±…Ñ” ¤ìÍ…Ù•…Í” ¤ìôì( Í…µÁ±”œ¤¹½¹±¥¬€ô€ ¤€ôøì(€€ ™…Õ±ÑAÉ•Í•Ğœ¤¹Ù…±Õ”€ô€ÑÕÉ¹YÍMÑÉ…¥¡Ğœì(€€ ™…Õ±Ğœ¤¹Ù…±Õ”€ô€ÜÀì(€€ ™…Õ±ÑAÉ•Í•Ñ•ÍŒœ¤¹Ñ•áÑ½¹Ñ•¹Ğ€ô™…Õ±ÑAÉ•Í•ÑÍlÉt¹‘•ÍŒì(€=‰©•Ğ¹•¹ÑÉ¥•Ì¡ì(€€€É½½´è€ĞÔÀÀ°‘…åÌè€Ì°™½½è€ÔĞÀ°…É”è€ØÀÀÀ°…É•…åÌè€Ô°(€€€ÑÉ…¹ÍÁ½ÉĞè€ÄàÀÀ°…¥‘Ìè€ÌÔÀÀ°½Á…äè€àÔÀÀ°(€€€­¥¹è€…Èœ°µ½¹Ñ¡Ìè€ÌØ°Á…ÉÑÌè€äÀÀÀÀ°±…‰½Èè€ÈàÀÀÀ°(€€€Í…±…Éäè€ĞÔÀÀÀ°±•…Ù•…åÌè€ÄÀ°µ½É…°è€ÌÀÀÀÀ°(€ô¤¹™½É…  ¡m¬°Ùt¤€ôø€ ¡¬¤¹Ù…±Õ”€ôØ¤¤ì(€Íå¹…Õ±ÑM•±•Ğ ¤ì(€Íå¹-¥¹‘M•±•Ğ ¤ì(€…±Õ±…Ñ” ¤ì(€Í…Ù•…Í” ¤ì)ôì((¼¼Q…ˆ€ĞèI•‘±¥¹•Ì€˜A…åİ…±°)½¹ÍĞÉ•€ôl(€€Ÿ¢Îƒ–¦‚n»¢"¦G¦†7šb¿–B›¦C¦‚–¾¯šb;¾ò#–B¯¢î+šB7¦¯f–Ş—’ösšB7–’Ç¾ò$œ°(€€Ÿ–J3¢šnãšb¿–B›šb;Šë¢¢ïšb;3’â7–B¯–òß–"ÛšÆ÷¢î+¢Ê³’îï’şw¦j«Ö›’îc4œ°(€€Ÿšr«Šë–ºk–
-ß–.‹š"[–ú3ê3šÊïf¾ò#–šš.S¦.ó¦c¾ò'šb¿–B›’şwVgšÆ–š²(œ°(€€Ÿšb¿–B›š./š–"G’ê/–F+¢¢Óš²+¾ò#¦;–’Ç–
-ß–ºÌ€Øƒ–/šr#–F+¢¢Óšr¾ò'–>+–Û¾–r4œ°(€€Ÿ’îcš²ûš^—šr–2¿š²û–âÏ¢f¢"šRÛš²û’êëšb¿–B›šb;ŠëÒ–ºhœ°(€€Ÿ¦ûšršr«’îcš²û’æ/¦WÒ¢Ê³’îïš"[–*ƒ¦šŠwš²ûšb¿–B›¢ò'šb8œ°(€€ŸÂ÷öË’êëšb¿–B›
-ë¢î+’âï¾ò?šÎW–ºk’îB’êë’â›¦f’â+¢ê¯–"¢¶'’îÛš‚ã–Â4œ°)tì( É•‘±¥¹•Ìœ¤¹¥¹¹•É!Q50€ôÉ•¹µ…À ¡à¤€ôø€ñ±…‰•°±…ÍÌô‰¡•¬µ¥Ñ•´ˆøñ¥¹ÁÕĞÑåÁ”ô‰¡•­‰½àˆøñÍÁ…¸ø‘íáôğ½ÍÁ…¸øğ½±…‰•°ù€¤¹©½¥¸ œœ¤ì( É•‘±¥¹•Ìœ¤¹ÅÕ•ÉåM•±•Ñ½É±° ¥¹ÁÕĞœ¤¹™½É…  ¡¡¬¤€ôø€¡¡¬¹½¹¡…¹”€ô…±Õ±…Ñ”¤¤ì( ‘¥Í±…¥µ•Èœ¤¹Ñ•áÑ½¹Ñ•¹Ğ€ô±•…±9½Ñ•Ì¹‘¥Í±…¥µ•Èì(( Õ¹±½¬œ¤¹½¹±¥¬€ô€ ¤€ôøì(€€ Ñ½½±­¥Ğœ¤¹¡¥‘‘•¸€ô™…±Í”ì(€€ Á…åİ…±±	½àœ¤¹¡¥‘‘•¸€ôÑÉÕ”ì(€±½…±MÑ½É…”¹Í•Ñ%Ñ•´ }Õ¹±½­•œ°€œÄœ¤ì(€…±Õ±…Ñ” ¤ì)ôì( ÁÉ¥¹Ğœ¤¹½¹±¥¬€ô€ ¤€ôøİ¥¹‘½Ü¹ÁÉ¥¹Ğ ¤ì( ‘½İ¹±½…‘A‘˜œ¤¹½¹±¥¬€ô…Íå¹Œ€ ¤€ôøì(€…±Õ±…Ñ” ¤ì(€½¹ÍĞÍÉŒ€ô€ ÁÉ¥¹Ñ½ÕĞœ¤ì(€½¹ÍĞ‰Ñ¸€ô€ ‘½İ¹±½…‘A‘˜œ¤ì(€¥˜€¡ÑåÁ•½˜İ¥¹‘½Ü¹¡Ñµ°ÉÁ‘˜€„ôô€™Õ¹Ñ¥½¸œ¤ì(€€€İ¥¹‘½Ü¹ÁÉ¥¹Ğ ¤ì(€€€É•ÑÕÉ¸ì(€ô(€½¹ÍĞ½É¥œ€ô‰Ñ¸¹Ñ•áÑ½¹Ñ•¹Ğì(€‰Ñ¸¹Ñ•áÑ½¹Ñ•¹Ğ€ô€Ÿš¶–r£Rš"@ĞAƒšªSš† ¸¸¸œì(€‰Ñ¸¹‘¥Í…‰±•€ôÑÉÕ”ì(€½¹ÍĞ½Ù•É±…ä€ô‘½Õµ•¹Ğ¹É•…Ñ•±•µ•¹Ğ ‘¥Øœ¤ì(€½Ù•É±…ä¹ÍÑå±”¹ÍÍQ•áĞ€ô€Á½Í¥Ñ¥½¸é™¥á•í¥¹Í•ĞèÀí‰…­É½Õ¹éÉ‰„ ÈÔÔ°ÈÔÔ°ÈÔÔ°À¸äØ¤íèµ¥¹‘•àèäääääí½Ù•É™±½Üé…ÕÑ¼í‘¥ÍÁ±…äé™±•àí©ÕÍÑ¥™äµ½¹Ñ•¹Ğé•¹Ñ•ÈíÁ…‘‘¥¹œèÄÙÁàìœì(€½¹ÍĞ¡½ÍĞ€ô‘½Õµ•¹Ğ¹É•…Ñ•±•µ•¹Ğ ‘¥Øœ¤ì(€¡½ÍĞ¹ÍÑå±”¹ÍÍQ•áĞ€ô€İ¥‘Ñ èÜĞÁÁàí‰…­É½Õ¹è™™™™™˜íÁ…‘‘¥¹œèÄáÁàí½±½ÈèŒÄÄÄàÈÜìœì(€¡½ÍĞ¹¥¹¹•É!Q50€ôÍÉŒ¹¥¹¹•É!Q50ì(€½Ù•É±…ä¹…ÁÁ•¹‘¡¥±¡¡½ÍĞ¤ì(€‘½Õµ•¹Ğ¹‰½‘ä¹…ÁÁ•¹‘¡¥±¡½Ù•É±…ä¤ì(€ÑÉäì(€€€…İ…¥Ğ¹•ÜAÉ½µ¥Í” ¡È¤€ôøÍ•ÑQ¥µ•½ÕĞ¡È°€ÄÔÀ¤¤ì(€€€½¹ÍĞ™¥±•¹…µ”€ôƒ’ê/šVšr'šNiB¢Îƒ–6S–Všb;ÒÁ|‘ì ‘…Ñ”œ¤¹Ù…±Õ”ñğ¹•Ü…Ñ” ¤¹Ñ½%M=MÑÉ¥¹œ ¤¹Í±¥” À°€ÄÀ¥ô¹Á‘™€ì(€€€…İ…¥Ğİ¥¹‘½Ü¹¡Ñµ°ÉÁ‘˜ ¤(€€€€€€¹Í•Ğ¡ì(€€€€€€€µ…É¥¸èlà°€à°€à°€át°(€€€€€€€™¥±•¹…µ”°(€€€€€€€¥µ…”èìÑåÁ”è€©Á•œœ°ÅÕ…±¥Ñäè€À¸äĞô°(€€€€€€€¡Ñµ°É…¹Ù…ÌèìÍ…±”è€È°ÕÍ•=ILèÑÉÕ”°‰…­É½Õ¹‘½±½Èè€œ™™™™™˜œ°ÍÉ½±±`è€À°ÍÉ½±±dè€Àô°(€€€€€€€©ÍAèìÕ¹¥Ğè€µ´œ°™½Éµ…Ğè€„Ğœ°½É¥•¹Ñ…Ñ¥½¸è€Á½ÉÑÉ…¥Ğœô°(€€€€€ô¤(€€€€€€¹™É½´¡¡½ÍĞ¤(€€€€€€¹Í…Ù” ¤ì(€ô…Ñ ì(€€€…±•ÉĞ AƒnÓš:—Rš"C–’ÇšV_¾ò3šRç
-ë¦Z/–VÎïÖÇ–"_–6Ã¾ò#–>¿–>›–¶`A¾ò'œ¤ì(€€€İ¥¹‘½Ü¹ÁÉ¥¹Ğ ¤ì(€ô™¥¹…±±äì(€€€½Ù•É±…ä¹É•µ½Ù” ¤ì(€€€‰Ñ¸¹Ñ•áÑ½¹Ñ•¹Ğ€ô½É¥œì(€€€‰Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€ô)ôì)¥˜€¡±½…±MÑ½É…”¹•Ñ%Ñ•´ }Õ¹±½­•œ¤€ôôô€œÄœ¤ì(€€ Ñ½½±­¥Ğœ¤¹¡¥‘‘•¸€ô™…±Í”ì(€€ Á…åİ…±±	½àœ¤¹¡¥‘‘•¸€ôÑÉÕ”ì)ô((¼¼I•ÍÑ½É”Í…Ù•…Í”½¸ÍÑ…ÉÑÕÀ)ÑÉäì(€½¹ÍĞÍ…Ù•€ô±½…±MÑ½É…”¹•Ñ%Ñ•´¡M}-d¤ì(€¥˜€¡Í…Ù•¤±½…‘…Í•É½µ=‰©•Ğ¡)M=8¹Á…ÉÍ”¡Í…Ù•¤¤ì)ô…Ñ íô()¥˜€ Í•ÉÙ¥•]½É­•Èœ¥¸¹…Ù¥…Ñ½È¤¹…Ù¥…Ñ½È¹Í•ÉÙ¥•]½É­•È¹É•¥ÍÑ•È œ¸½ÍÜ¹©Ìœ¤ì(
+// Restore saved case on startup
+try {
+  const saved = localStorage.getItem(CASE_KEY);
+  if (saved) loadCaseFromObject(JSON.parse(saved));
+} catch {}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
