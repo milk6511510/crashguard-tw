@@ -1,1 +1,96 @@
-ZXhwb3J0IGZ1bmN0aW9uIHJlbmRlclByaW50b3V0KHsgJCwgZm10LCBpbnMsIG1lZGljYWwsIGNhciwgdmVoaWNsZU5hbWUsIHdhZ2UsIG1vcmFsQW10LCBjaXZpbCwgdXBsb2FkZWRQaG90b3MsIHJlZCwgbGVnYWxOb3RlcyB9KSB7CiAgY29uc3QgcGhvdG9BcHBlbmRpeCA9IHVwbG9hZGVkUGhvdG9zLmxlbmd0aAogICAgPyBgPGRpdiBjbGFzcz0iZm9ybS1zZWMtdGl0bGUiPumZhOmMhO+8muePvuWgtOiSkOitieeFp+eJh++8iCR7dXBsb2FkZWRQaG90b3MubGVuZ3RofSDlvLXvvIk8L2Rpdj48ZGl2IGNsYXNzPSJwcmludC1waG90b3MiPiR7dXBsb2FkZWRQaG90b3MubWFwKChwKSA9PiBgPGRpdiBjbGFzcz0icHJpbnQtcGhvdG8taXRlbSI+PGltZyBzcmM9IiR7cC5kYXRhfSIgYWx0PSIke3AubGFiZWx9Ij48ZGl2PiR7cC5sYWJlbH08L2Rpdj48L2Rpdj5gKS5qb2luKCcnKX08L2Rpdj5gCiAgICA6IGA8ZGl2IGNsYXNzPSJmb3JtLXNlYy10aXRsZSI+6ZmE6YyE77ya54++5aC06JKQ6K2J54Wn54mHPC9kaXY+PGRpdiBzdHlsZT0iYm9yZGVyOjFweCBzb2xpZCAjOTRhM2I4O3BhZGRpbmc6MTJweDtjb2xvcjojNjQ3NDhiO2ZvbnQtc2l6ZTouOHJlbTsiPu+8iOWwmuacquaWvOOAjDEuIOePvuWgtOaApeaVkeOAjeS4iuWCs+eFp+eJh++8m+S4iuWCs+W+jOWwh+iHquWLlemZhOmMhOaWvOatpOashOS9je+8iTwvZGl2PmA7CgogIGNvbnN0IGJsYW5rID0gKHYsIHBsYWNlaG9sZGVyID0gJ++8v++8v++8v++8v++8v++8v++8v++8vycpID0+ICh2ICYmIFN0cmluZyh2KS50cmltKCkgPyBTdHJpbmcodikudHJpbSgpIDogYDxzcGFuIGNsYXNzPSJibGFuay1saW5lIj4ke3BsYWNlaG9sZGVyfTwvc3Bhbj5gKTsKICBjb25zdCBoYXNDYWxjID0gbWVkaWNhbC5yYXcgPiAwIHx8IGNhci5wYXJ0c09yaWdpbmFsID4gMCB8fCBjYXIubGFib3JVbmRlcHJlY2lhdGVkID4gMCB8fCB3YWdlID4gMCB8fCBtb3JhbEFtdCA+IDA7CiAgY29uc3QgdmFsT3JCbGFuayA9IChuKSA9PiAoaGFzQ2FsYyB8fCBuID4gMCA/IGZtdChuKSA6ICc8c3BhbiBjbGFzcz0iYmxhbmstbGluZSI+TlQkIO+8v++8v++8v++8v++8v++8vzwvc3Bhbj4nKTsKICBjb25zdCByZWRDaGVja3MgPSBbLi4uZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnI3JlZGxpbmVzIGlucHV0W3R5cGU9ImNoZWNrYm94Il0nKV07CiAgY29uc3QgcmVkSHRtbCA9IHJlZC5tYXAoKHR4dCwgaWR4KSA9PiBgJHtyZWRDaGVja3NbaWR4XT8uY2hlY2tlZCA/ICfimJEnIDogJ+KYkCd9ICR7dHh0fWApLmpvaW4oJzxicj4nKTsKCiAgJCgncHJpbnRvdXQnKS5pbm5lckhUTUwgPSBgCiAgICA8ZGl2IGNsYXNzPSJmb3JtLXNoZWV0Ij4KICAgICAgPGRpdiBjbGFzcz0icGRmLWhlYWRlciIgc3R5bGU9ImJvcmRlci1ib3R0b206MnB4IHNvbGlkICMwZjRjNWM7cGFkZGluZy1ib3R0b206MTBweDttYXJnaW4tYm90dG9tOjEwcHg7Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJwZGYtaGVhZGVyLWxlZnQiPgogICAgICAgICAgPHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwZjRjNWMiLz48cGF0aCBkPSJNMzIgMTJMMTYgMTl2MTNjMCAxMC41IDYuOCAxOS44IDE2IDIyLjUgOS4yLTIuNyAxNi0xMiAxNi0yMi41VjE5TDMyIDEyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNC41IDMyLjVsNSA1IDEwLTEwLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgogICAgICAgICAgPGRpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0icGRmLXRpdGxlIiBzdHlsZT0iY29sb3I6IzBmNGM1YzsiPuS6i+aVheacieaTmiBDcmFzaEd1YXJkIFRX772c5Lqk6YCa5LqL5pWF55CG6LOg5Y2U5ZWG5piO57Sw6KGoPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InBkZi1zdWIiPumhnuWgseahiOS4ieiBr+WWruagvOW8j++8iOacieWhq+Wvq+iHquWLleW4tuWFpe+8jOacquWhq+Wvq+S/neeVmeepuueZveaJi+Wvq++8j+ijnOeZu++8iTwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0icGRmLXN1YiI+6KO96KGo5pel5pyf77yaJHtuZXcgRGF0ZSgpLnRvTG9jYWxlRGF0ZVN0cmluZygnemgtVFcnKX08L2Rpdj4KICAgICAgPC9kaXY+CgogICAgICA8ZGl2IGNsYXNzPSJmb3JtLXNlYy10aXRsZSI+56ys5LiA6IGv77ya5LqL5pWF5Z+65pys6LOH5paZ6IiH6K2m5pa577yP55Si6Zqq5YKZ5qGI57SA6YyEPC9kaXY+CiAgICAgIDx0YWJsZSBjbGFzcz0iZm9ybS1ncmlkLXRhYmxlIj4KICAgICAgICA8dHI+PHRoPuS6i+aVheaXpeacnzwvdGg+PHRkPiR7YmxhbmsoJCgnZGF0ZScpLnZhbHVlKX08L3RkPjx0aD7kuovmlYXmmYLplpM8L3RoPjx0ZD4ke2JsYW5rKCQoJ3RpbWUnKS52YWx1ZSl9PC90ZD48L3RyPgogICAgICAgIDx0cj48dGg+55m76KiY6IGv5Zau57eo6JmfPC90aD48dGQ+JHtibGFuaygkKCdyZXBvcnRObycpLnZhbHVlKX08L3RkPjx0aD7nlKLpmqrlhazlj7jvvI/lsIjnt5o8L3RoPjx0ZD4ke2lucy5uYW1lfe+8iCR7aW5zLmhvdGxpbmV977yJPC90ZD48L3RyPgogICAgICAgIDx0cj48dGg+5bCN5pa555W25LqL5Lq677yP6LuK6JmfPC90aD48dGQgY29sc3Bhbj0iMyI+JHtibGFuaygkKCdvdGhlcicpLnZhbHVlLCAn5aeT5ZCN77y/77y/77y/77y/77y/77y/44CA6Zu76Kmx77y/77y/77y/77y/77y/77y/77y/77y/44CA6LuK6Jmf77y/77y/77y/77y/77y/77y/Jyl9PC90ZD48L3RyPgogICAgICAgIDx0cj48dGg+54++5aC057aT6YGO5pGY6KaBPC90aD48dGQgY29sc3Bhbj0iMyIgc3R5bGU9Im1pbi1oZWlnaHQ6NDJweDsiPiR7YmxhbmsoJCgnc3VtbWFyeScpLnZhbHVlLCAn5LqL5pWF5Zyw6bue44CB6KGM5ZCR44CB56Kw5pKe6bue44CB55uu5pOK6ICF5Y+K6K2m5pa56JmV55CG5oOF5b2i77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/77y/Jyl9PC90ZD48L3RyPgogICAgICA8L3RhYmxlPgoKICAgICAgPGRpdiBjbGFzcz0iZm9ybS1zZWMtdGl0bGUiPuesrOS6jOiBr++8muiCh+iyrOWBh+ioreiIh+eQhuizoOmgheebruaYjue0sO+8iOW8t+WItumaqiB2cyDnrKzkuInkurrvvI/msJHkuovvvIk8L2Rpdj4KICAgICAgPHRhYmxlIGNsYXNzPSJmb3JtLWdyaWQtdGFibGUiPgogICAgICAgIDx0cj48dGg+5bCN5pa56IKH6LKs5YGH6KitPC90aD48dGQ+JHskKCdmYXVsdCcpLnZhbHVlID8gYCR7JCgnZmF1bHQnKS52YWx1ZX0l77yI6Ieq6KGM6Ly45YWl5Y+D6ICD77yJYCA6ICc8c3BhbiBjbGFzcz0iYmxhbmstbGluZSI+77y/77y/77y/JTwvc3Bhbj4nfTwvdGQ+PHRoPui7iueoru+8j+i7ium9oTwvdGg+PHRkPiR7dmVoaWNsZU5hbWV9IO+8jyAkeyQoJ21vbnRocycpLnZhbHVlID4gMCA/IGAkeyQoJ21vbnRocycpLnZhbHVlfSDlgIvmnIhgIDogJzxzcGFuIGNsYXNzPSJibGFuay1saW5lIj7vvL/vvL8g5YCL5pyIPC9zcGFuPid9PC90ZD48L3RyPgogICAgICAgIDx0cj48dGg+5by35Yi26Zqq6Yar55mC5piO57SwPC90aD48dGQgY29sc3Bhbj0iMyI+55eF5oi/5beu6aGNICR7dmFsT3JCbGFuayhtZWRpY2FsLml0ZW1zLnJvb20pfSDvvZwg6Iaz6aOfICR7dmFsT3JCbGFuayhtZWRpY2FsLml0ZW1zLmZvb2QpfSDvvZwg55yL6K23ICR7dmFsT3JCbGFuayhtZWRpY2FsLml0ZW1zLmNhcmUpfSDvvZwg5Lqk6YCaICR7dmFsT3JCbGFuayhtZWRpY2FsLml0ZW1zLnRyYW5zcG9ydCl9IO+9nCDovJTlhbcgJHt2YWxPckJsYW5rKG1lZGljYWwuaXRlbXMuYWlkcyl9IO+9nCDlgaXkv53oh6rku5ggJHt2YWxPckJsYW5rKG1lZGljYWwuaXRlbXMuY29wYXkpfTxicj48c3Ryb25nPuW8t+WItumaquWPr+eUs+iri+WQiOioiO+8miR7dmFsT3JCbGFuayhtZWRpY2FsLnRvdGFsKX08L3N0cm9uZz7vvIjphqvnmYLkuIrpmZAgTlQkMjAwLDAwMO+8m+i2hemhjei9ieawkeS6i++8miR7dmFsT3JCbGFuayhtZWRpY2FsLm92ZXJDYXApfe+8iTwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRoPui7iuaQjeS/ruW+qeaYjue0sDwvdGg+PHRkIGNvbHNwYW49IjMiPumbtuS7tuWOn+WDuSAke3ZhbE9yQmxhbmsoY2FyLnBhcnRzT3JpZ2luYWwpfSDinpQg5oqY6IiK5b6M54++5YC8ICR7dmFsT3JCbGFuayhjYXIucGFydHNWYWx1ZSl9IO+8iyDkuI3mipjoiIrlt6Xos4fvvI/ng6TmvIYgJHt2YWxPckJsYW5rKGNhci5sYWJvclVuZGVwcmVjaWF0ZWQpfSDvvJ0gPHN0cm9uZz7ou4rmkI3lsI/oqIggJHt2YWxPckJsYW5rKGNhci5hbW91bnQpfTwvc3Ryb25nPjwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRoPuW3peS9nOiIh+aFsOaSq+mHkTwvdGg+PHRkIGNvbHNwYW49IjMiPuW3peS9nOaQjeWksSAke3ZhbE9yQmxhbmsod2FnZSl977yI5pyI6JaqICR7YmxhbmsoJCgnc2FsYXJ5JykudmFsdWUpfSDDlyDoq4vlgYcgJHtibGFuaygkKCdsZWF2ZURheXMnKS52YWx1ZSwgJ++8vycpfSDlpKnvvIkg77yLIOeyvuelnuaFsOaSq+mHkSAke3ZhbE9yQmxhbmssobW9yYWxBbXQpfTwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRoPuawkeS6i+mBjuWkseebuOaKteWQiOioiDwvdGg+PHRkIGNvbHNwYW49IjMiPjxzdHJvbmc+5Z+65rqW5Lyw566X77yaJHt2YWxPckJsYW5rKGNpdmlsLm5ldCl9PC9zdHJvbmc+77yI6KuH5Yik5Y+D6ICD5Y2A6ZaT77yaJHtoYXNDYWxjID8gYCR7Zm10KGNpdmlsLnJhbmdlTG93KX0g772eICR7Zm10KGNpdmlsLnJhbmdlSGlnaCl9YCA6ICc8c3BhbiBjbGFzcz0iYmxhbmstbGluZSI+TlQkIO+8v++8v++8v++8vyDvvZ4gTlQkIO+8v++8v++8v++8vzwvc3Bhbj4nfe+8m+S4jeWQq+W8t+WItumaque1puS7mO+8iTwvdGQ+PC90cj4KICAgICAgPC90YWJsZT4KCiAgICAgIDxkaXYgY2xhc3M9ImZvcm0tc2VjLXRpdGxlIj7nrKzkuInoga/vvJrlkozop6PntIXnt5rmqqLmoLjoiIfpm5nmlrnnorroqo3mrIQ8L2Rpdj4KICAgICAgPHRhYmxlIGNsYXNzPSJmb3JtLWdyaWQtdGFibGUiPgogICAgICAgIDx0cj48dGg+5ZKM6Kej5YmN5b+F5p+lPC90aD48dGQgY29sc3Bhbj0iMyIgc3R5bGU9ImZvbnQtc2l6ZTouNzhyZW07bGluZS1oZWlnaHQ6MS41NTsiPiR7cmVkSHRtbH08L3RkPjwvdHI+CiAgICAgIDwvdGFibGU+CiAgICAgIDxkaXYgY2xhc3M9InNpZ24tYm94Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJzaWduLWNlbGwiPjxzdHJvbmc+5oiR5pa555W25LqL5Lq656K66KqN57C956ug77yaPC9zdHJvbmc+PGJyPjxicj48c3BhbiBjbGFzcz0iYmxhbmstbGluZSI+5pel5pyf77ya44CA44CA5bm044CA44CA5pyI44CA44CA5pelPC9zcGFuPjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InNpZ24tY2VsbCI+PHN0cm9uZz7lsI3mlrnvvI/kv53pmqrnkIbos6Dnqpflj6Pnorroqo3vvJo8L3N0cm9uZz48YnI+PGJyPjxzcGFuIGNsYXNzPSJibGFuay1saW5lIj7ml6XmnJ/vvJrjgIDjgIDlubTjgIDjgIDmnIjjgIDjgIDml6U8L3NwYW4+PC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgJHtwaG90b0FwcGVuZGl4fQogICAgICA8cCBjbGFzcz0ibGVnYWwiIHN0eWxlPSJtYXJnaW4tdG9wOjEwcHg7Zm9udC1zaXplOi43MnJlbTsiPiR7bGVnYWxOb3Rlcy5zdGF0dXRlfTxicj4ke2xlZ2FsTm90ZXMuZGlzY2xhaW1lcn08L3A+CiAgICA8L2Rpdj4KICBgOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZXhwb3J0UHJpbnRvdXRQZGYoeyAkLCBjYWxjdWxhdGUgfSkgewogIGNhbGN1bGF0ZSgpOwogIGNvbnN0IHNyYyA9ICQoJ3ByaW50b3V0Jyk7CiAgY29uc3QgYnRuID0gJCgnZG93bmxvYWRQZGYnKTsKICBpZiAodHlwZW9mIHdpbmRvdy5odG1sMnBkZiAhPT0gJ2Z1bmN0aW9uJykgewogICAgd2luZG93LnByaW50KCk7CiAgICByZXR1cm47CiAgfQogIGNvbnN0IG9yaWcgPSBidG4udGV4dENvbnRlbnQ7CiAgYnRuLnRleHRDb250ZW50ID0gJ+ato+WcqOeUn+aIkCBBNCBQREYg5qqU5qGILi4uJzsKICBidG4uZGlzYWJsZWQgPSB0cnVlOwogIGNvbnN0IG92ZXJsYXkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsKICBvdmVybGF5LnN0eWxlLmNzc1RleHQgPSAncG9zaXRpb246Zml4ZWQ7aW5zZXQ6MDtiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsMC45Nik7ei1pbmRleDo5OTk5OTtvdmVyZmxvdzphdXRvO2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3BhZGRpbmc6MTZweDsnOwogIGNvbnN0IGhvc3QgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsKICBob3N0LnN0eWxlLmNzc1RleHQgPSAnd2lkdGg6NzQwcHg7YmFja2dyb3VuZDojZmZmZmZmO3BhZGRpbmc6MThweDtjb2xvcjojMTExODI3Oyc7CiAgaG9zdC5pbm5lckhUTUwgPSBzcmMuaW5uZXJIVE1MOwogIG92ZXJsYXkuYXBwZW5kQ2hpbGQoaG9zdCk7CiAgZG9jdW1lbnQuYm9keS5hcHBlbmRDaGlsZChvdmVybGF5KTsKICB0cnkgewogICAgYXdhaXQgbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgMTUwKSk7CiAgICBjb25zdCBmaWxlbmFtZSA9IGDkuovmlYXmnInmk5pf55CG6LOg5Y2U5ZWG5piO57SwXyR7JCgnZGF0ZScpLnZhbHVlIHx8IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKS5zbGljZSgwLCAxMCl9LnBkZmA7CiAgICBhd2FpdCB3aW5kb3cuaHRtbDJwZGYoKQogICAgICAuc2V0KHsKICAgICAgICBtYXJnaW46IFs4LCA4LCA4LCA4XSwKICAgICAgICBmaWxlbmFtZSwKICAgICAgICBpbWFnZTogeyB0eXBlOiAnanBlZycsIHF1YWxpdHk6IDAuOTQgfSwKICAgICAgICBodG1sMmNhbnZhczogeyBzY2FsZTogMiwgdXNlQ09SUzogdHJ1ZSwgYmFja2dyb3VuZENvbG9yOiAnI2ZmZmZmZicsIHNjcm9sbFg6IDAsIHNjcm9sbFk6IDAgfSwKICAgICAgICBqc1BERjogeyB1bml0OiAnbW0nLCBmb3JtYXQ6ICdhNCcsIG9yaWVudGF0aW9uOiAncG9ydHJhaXQnIH0sCiAgICAgIH0pCiAgICAgIC5mcm9tKGhvc3QpCiAgICAgIC5zYXZlKCk7CiAgfSBjYXRjaCB7CiAgICBhbGVydCgnUERGIOebtOaOpeeUn+aIkOWkseaVl++8jOaUueeCuumWi+WVn+ezu+e1seWIl+WNsO+8iOWPr+WPpuWtmCBQREbvvInjgIInKTsKICAgIHdpbmRvdy5wcmludCgpOwogIH0gZmluYWxseSB7CiAgICBvdmVybGF5LnJlbW92ZSgpOwogICAgYnRuLnRleHRDb250ZW50ID0gb3JpZzsKICAgIGJ0bi5kaXNhYmxlZCA9IGZhbHNlOwogIH0KfQo=
+export function renderPrintout({ $, fmt, ins, medical, car, vehicleName, wage, moralAmt, civil, uploadedPhotos, red, legalNotes }) {
+  const photoAppendix = uploadedPhotos.length
+    ? `<div class="form-sec-title">附錄：現場蒐證照片（${uploadedPhotos.length} 張）</div><div class="print-photos">${uploadedPhotos.map((p) => `<div class="print-photo-item"><img src="${p.data}" alt="${p.label}"><div>${p.label}</div></div>`).join('')}</div>`
+    : `<div class="form-sec-title">附錄：現場蒐證照片</div><div style="border:1px solid #94a3b8;padding:12px;color:#64748b;font-size:.8rem;">（尚未於「1. 現場急救」上傳照片；上傳後將自動附錄於此欄位）</div>`;
+
+  const blank = (v, placeholder = '＿＿＿＿＿＿＿＿') => (v && String(v).trim() ? String(v).trim() : `<span class="blank-line">${placeholder}</span>`);
+  const hasCalc = medical.raw > 0 || car.partsOriginal > 0 || car.laborUndepreciated > 0 || wage > 0 || moralAmt > 0;
+  const valOrBlank = (n) => (hasCalc || n > 0 ? fmt(n) : '<span class="blank-line">NT$ ＿＿＿＿＿＿</span>');
+  const redChecks = [...document.querySelectorAll('#redlines input[type="checkbox"]')];
+  const redHtml = red.map((txt, idx) => `${redChecks[idx]?.checked ? '☑' : '☐'} ${txt}`).join('<br>');
+
+  $('printout').innerHTML = `
+    <div class="form-sheet">
+      <div class="pdf-header" style="border-bottom:2px solid #0f4c5c;padding-bottom:10px;margin-bottom:10px;">
+        <div class="pdf-header-left">
+          <svg viewBox="0 0 64 64" width="34" height="34"><rect width="64" height="64" rx="16" fill="#0f4c5c"/><path d="M32 12L16 19v13c0 10.5 6.8 19.8 16 22.5 9.2-2.7 16-12 16-22.5V19L32 12z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M24.5 32.5l5 5 10-10.5" fill="none" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div class="pdf-title" style="color:#0f4c5c;">事故有據 CrashGuard TW｜交通事故理賠協商明細表</div>
+            <div class="pdf-sub">類報案三聯單格式（有填寫自動帶入，未填寫保留空白手寫／補登）</div>
+          </div>
+        </div>
+        <div class="pdf-sub">製表日期：${new Date().toLocaleDateString('zh-TW')}</div>
+      </div>
+
+      <div class="form-sec-title">第一聯：事故基本資料與警方／產險備案紀錄</div>
+      <table class="form-grid-table">
+        <tr><th>事故日期</th><td>${blank($('date').value)}</td><th>事故時間</th><td>${blank($('time').value)}</td></tr>
+        <tr><th>登記聯單編號</th><td>${blank($('reportNo').value)}</td><th>產險公司／專線</th><td>${ins.name}（${ins.hotline}）</td></tr>
+        <tr><th>對方當事人／車號</th><td colspan="3">${blank($('other').value, '姓名＿＿＿＿＿＿　電話＿＿＿＿＿＿＿＿　車號＿＿＿＿＿＿')}</td></tr>
+        <tr><th>現場經過摘要</th><td colspan="3" style="min-height:42px;">${blank($('summary').value, '事故地點、行向、碰撞點、目擊者及警方處理情形＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿')}</td></tr>
+      </table>
+
+      <div class="form-sec-title">第二聯：肇責假設與理賠項目明細（強制險 vs 第三人／民事）</div>
+      <table class="form-grid-table">
+        <tr><th>對方肇責假設</th><td>${$('fault').value ? `${$('fault').value}%（自行輸入參考）` : '<span class="blank-line">＿＿＿%</span>'}</td><th>車種／車齡</th><td>${vehicleName} ／ ${$('months').value > 0 ? `${$('months').value} 個月` : '<span class="blank-line">＿＿ 個月</span>'}</td></tr>
+        <tr><th>強制險醫療明細</th><td colspan="3">病房差額 ${valOrBlank(medical.items.room)} ｜ 膳食 ${valOrBlank(medical.items.food)} ｜ 看護 ${valOrBlank(medical.items.care)} ｜ 交通 ${valOrBlank(medical.items.transport)} ｜ 輔具 ${valOrBlank(medical.items.aids)} ｜ 健保自付 ${valOrBlank(medical.items.copay)}<br><strong>強制險可申請合計：${valOrBlank(medical.total)}</strong>（醫療上限 NT$200,000；超額轉民事：${valOrBlank(medical.overCap)}）</td></tr>
+        <tr><th>車損修復明細</th><td colspan="3">零件原價 ${valOrBlank(car.partsOriginal)} ➔ 折舊後現值 ${valOrBlank(car.partsValue)} ＋ 不折舊工資／烤漆 ${valOrBlank(car.laborUndepreciated)} ＝ <strong>車損小計 ${valOrBlank(car.amount)}</strong></td></tr>
+        <tr><th>工作與慰撫金</th><td colspan="3">工作損失 ${valOrBlank(wage)}（月薪 ${blank($('salary').value)} × 請假 ${blank($('leaveDays').value, '＿')} 天） ＋ 精神慰撫金 ${valOrBlank(moralAmt)}</td></tr>
+        <tr><th>民事過失相抵合計</th><td colspan="3"><strong>基準估算：${valOrBlank(civil.net)}</strong>（談判參考區間：${hasCalc ? `${fmt(civil.rangeLow)} ～ ${fmt(civil.rangeHigh)}` : '<span class="blank-line">NT$ ＿＿＿＿ ～ NT$ ＿＿＿＿</span>'}；不含強制險給付）</td></tr>
+      </table>
+
+      <div class="form-sec-title">第三聯：和解紅線檢核與雙方確認欄</div>
+      <table class="form-grid-table">
+        <tr><th>和解前必查</th><td colspan="3" style="font-size:.78rem;line-height:1.55;">${redHtml}</td></tr>
+      </table>
+      <div class="sign-box">
+        <div class="sign-cell"><strong>我方當事人確認簽章：</strong><br><br><span class="blank-line">日期：　　年　　月　　日</span></div>
+        <div class="sign-cell"><strong>對方／保險理賠窗口確認：</strong><br><br><span class="blank-line">日期：　　年　　月　　日</span></div>
+      </div>
+
+      ${photoAppendix}
+      <p class="legal" style="margin-top:10px;font-size:.72rem;">${legalNotes.statute}<br>${legalNotes.disclaimer}</p>
+    </div>
+  `;
+}
+
+export async function exportPrintoutPdf({ $, calculate }) {
+  calculate();
+  const src = $('printout');
+  const btn = $('downloadPdf');
+  if (typeof window.html2pdf !== 'function') {
+    window.print();
+    return;
+  }
+  const orig = btn.textContent;
+  btn.textContent = '正在生成 A4 PDF 檔案...';
+  btn.disabled = true;
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(255,255,255,0.96);z-index:99999;overflow:auto;display:flex;justify-content:center;padding:16px;';
+  const host = document.createElement('div');
+  host.style.cssText = 'width:740px;background:#ffffff;padding:18px;color:#111827;';
+  host.innerHTML = src.innerHTML;
+  overlay.appendChild(host);
+  document.body.appendChild(overlay);
+  try {
+    await new Promise((r) => setTimeout(r, 150));
+    const filename = `事故有據_理賠協商明細_${$('date').value || new Date().toISOString().slice(0, 10)}.pdf`;
+    await window.html2pdf()
+      .set({
+        margin: [8, 8, 8, 8],
+        filename,
+        image: { type: 'jpeg', quality: 0.94 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      })
+      .from(host)
+      .save();
+  } catch {
+    alert('PDF 直接生成失敗，改為開啟系統列印（可另存 PDF）。');
+    window.print();
+  } finally {
+    overlay.remove();
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
+}
