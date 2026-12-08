@@ -1,4 +1,4 @@
-﻿import { LIMITS, compulsoryMedical, depreciation, workLoss, claim } from './calculator.js';
+import { LIMITS, compulsoryMedical, depreciation, workLoss, claim } from './calculator.js';
 import { insurers, docsByCoverage, faultPresets, triageGuides, legalNotes } from './law-data.js';
 import { initPickers } from './pickers.js';
 import { renderPrintout, exportPrintoutPdf } from './printout.js';
@@ -77,22 +77,26 @@ function updatePhotoCount() {
   const count = getPhotos().filter((p) => p.data).length;
   $('photoCount').textContent = `已完成 ${count} / 6`;
 }
+const cameraSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
 $('photos').innerHTML = angles
-  .map((s, i) => `<label class="photo-card"><div class="photo-actions"><span>${s}</span><button type="button" class="photo-remove" data-rm="${i}" hidden>移除</button></div><input type="file" accept="image/*" data-photo="${i}"><img alt="${s}"></label>`)
+  .map((s, i) => `<label class="photo-card"><div class="photo-actions"><span class="photo-title">${s}</span><button type="button" class="photo-remove" data-rm="${i}" hidden>移除</button></div><div class="photo-dropzone">${cameraSvg}<span>點擊上傳或拍照</span></div><input type="file" accept="image/*" data-photo="${i}"><img alt="${s}"></label>`)
   .join('');
 
 function refreshPhotoUI() {
   document.querySelectorAll('[data-photo]').forEach((input) => {
     const idx = input.dataset.photo;
     const saved = localStorage.getItem('cg_photo_' + idx);
+    const card = input.closest('.photo-card');
     const img = input.nextElementSibling;
-    const rm = input.parentElement.querySelector('[data-rm]');
+    const rm = card.querySelector('[data-rm]');
     if (saved) {
       img.src = saved;
       rm.hidden = false;
+      card.classList.add('has-photo');
     } else {
       img.removeAttribute('src');
       rm.hidden = true;
+      card.classList.remove('has-photo');
     }
   });
   updatePhotoCount();
@@ -210,7 +214,7 @@ $('resetCase').onclick = () => {
 const { syncDateBtn, syncTimeBtn, initGlassSelect } = initPickers({
   $,
   onDateChange: () => updateDateReminders(),
-  onCaseSave: () => saveCase(),
+  onSave: () => saveCase(),
 });
 
 // Accident dates & time reminder (Modern 3-Column Milestone Cards)
@@ -234,9 +238,9 @@ function updateDateReminders() {
   $('applyDates').innerHTML = `
     <div class="milestone-grid">
       <div class="milestone-card">
-        <span class="milestone-badge">滿 7 日赌</span>
+        <span class="milestone-badge">滿 7 日起</span>
         <div class="milestone-date">${d7.toLocaleDateString('zh-TW')}${timeNote}</div>
-        <div class="milestone-desc">可向陕理警�����申請道路交通事故現場圖與現場照片（亦提醒盡快備份周邊監視器）。</div>
+        <div class="milestone-desc">可向處理警方申請道路交通事故現場圖與現場照片（亦提醒盡快備份周邊監視器）。</div>
       </div>
       <div class="milestone-card">
         <span class="milestone-badge">滿 30 日起</span>
@@ -352,7 +356,6 @@ document.querySelectorAll('.cov-btn').forEach((b) => (b.onclick = () => renderCo
 renderCoverageDocs('compulsory');
 
 // Custom Liquid Glass Select Dropdowns (Fault Preset & Vehicle Kind)
-
 const syncFaultSelect = initGlassSelect(
   'faultPreset',
   'faultPresetBtn',
