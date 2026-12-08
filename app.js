@@ -1,4 +1,4 @@
-import { LIMITS, compulsoryMedical, depreciation, workLoss, claim } from './calculator.js';
+﻿import { LIMITS, compulsoryMedical, depreciation, workLoss, claim } from './calculator.js';
 import { insurers, docsByCoverage, faultPresets, triageGuides, legalNotes } from './law-data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -380,7 +380,7 @@ function renderInsurerDetail() {
   const telHref = ins.hotline.startsWith('0800') ? `<a class="btn" href="tel:${ins.hotline.replace(/-/g, '')}">撥打 ${ins.hotline}</a>` : '';
   const plansHtml = (ins.plans || []).map((p) => `
     <div class="insight-card" style="margin:0;">
-      <div style="display:flex;align-items:center;justify-conter:nev;space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
         <strong style="margin:0;">${p.title}</strong>
         <span class="step-tag">${p.tag}</span>
       </div>
@@ -537,8 +537,7 @@ function calculate() {
         <tr><td>看護費</td><td>${fmt(medical.items.care)}</td><td>每日上限 $1,200、最多 30 日（居家須診斷書註明必要）</td></tr>
         <tr><td>接送交通／輔具／健保自付</td><td>${fmt(medical.items.transport)} / ${fmt(medical.items.aids)} / ${fmt(medical.items.copay)}</td><td>接送與必要輔具各上限 $20,000</td></tr>
         <tr><td>${vehicleName}零件折舊（${car.ageMonths} 個月）</td><td>${fmt(car.partsValue)}（折舊 ${fmt(partsDep)}）</td><td>耐用 ${car.maxYears} 年、年率 ${car.rate}、殘值最低 10%</td></tr>
-        <tr><td>拆裝工資／烤漆／鈑金</td><td>${fmt(car.laborUndepreciated)}</td><td>《民法》第196條實務：勞務支出 100% 不折舊</td></tr>
-        <tr><td>工作損失／精神慰撫金</td><td>${fmt(wage)} / ${fmt(moralAmt)}</td><td>薪資損失須附薪資證明及醫囑休養天數</td></tr>
+        <tr><td>拆裝工資／烤漆／鈑金</td><td>${fmt(wage)} / ${fmt(moralAmt)}</td><td>薪資損失須附薪資證明及醫囑休養天數</td></tr>
       </tbody>
     </table>
     <p class="legal">${civil.note}</p>
