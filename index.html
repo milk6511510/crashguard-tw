@@ -103,12 +103,12 @@
       <div class="card">
         <h2>6 角度現場拍照留證 <span class="pill" id="photoCount">已完成 0 / 6</span></h2>
         <p class="sub">照片將壓縮存於本機，並<strong>自動連動至「4. 談判工具」A4 PDF 報告書附錄與案件存檔</strong>（不上傳外部伺服器，保護隱私）。</p>
-        <div class="grid" id="photos"></div>
+        <div class="photo-grid" id="photos"></div>
       </div>
 
       <div class="card">
         <h2>事故資料與申請時程提醒 <button type="button" id="nowBtn" class="secondary sm">帶入現在日期時間</button></h2>
-        <div class="grid">
+        <div class="grid-2">
           <div class="picker-wrap">
             <label>事故日期</label>
             <input id="date" type="hidden">
@@ -239,7 +239,7 @@
           <h3>1. 依法反駁保險公司砍價話術</h3>
           <div id="counterList" class="insight-grid"></div>
           <h3>2. 和解書 7 大紅線檢查清單</h3>
-          <div id="redlines" class="grid"></div>
+          <div id="redlines" class="grid-2"></div>
           <h3>3. A4 類報案三聯單格式｜理賠協商明細表（未填欄位保留空白，已填自動帶入）</h3>
           <div id="printout" class="pdf-sheet"></div>
           <div class="btn-row" style="margin-top:14px;">
